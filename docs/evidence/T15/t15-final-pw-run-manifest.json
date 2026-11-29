@@ -1,0 +1,19 @@
+{
+  "runId": "AUTO-20261129171503428",
+  "startedAt": "2026-11-29T17:15:03.428Z",
+  "finishedAt": "2026-11-29T17:33:30.080Z",
+  "status": "passed",
+  "sourceCommit": "d0cb6d04ef6a7f93d97843cc8e37a772936953a9",
+  "workingTreeDirty": true,
+  "baseUrl": "http://localhost/",
+  "checkoutMode": "multi-step",
+  "fixtureVersion": "S2-ADV-CART-AUTO-v1",
+  "n02FixtureVersion": "SCRUM-87-N02-v1",
+  "fixtureVerification": "VERIFIED_LOCAL_UI_AND_SQL",
+  "databaseContainer": "nopcommerce_mssql_server",
+  "databaseName": "nopcommerce",
+  "storeContainer": "nopcommerce",
+  "hasSqlPassword": true,
+  "hasRegisteredCredential": true,
+  "hasBillingFixture": true
+}
