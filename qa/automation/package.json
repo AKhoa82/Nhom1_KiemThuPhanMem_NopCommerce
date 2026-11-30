@@ -13,7 +13,8 @@
     "test:pw": "playwright test tests/pairwise.spec.ts",
     "test:adv-cart": "playwright test tests/n02-cart.spec.ts",
     "test:offline": "playwright test tests/cart-oracle.spec.ts",
-    "test:order-check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-order-check.ps1"
+    "test:order-check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-order-check.ps1",
+    "demo:walkthrough": "playwright test --config playwright.demo.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0",

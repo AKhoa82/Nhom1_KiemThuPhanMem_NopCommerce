@@ -1,0 +1,20 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="7.702272000000001">
+<testsuite name="cart-oracle.spec.ts" timestamp="2026-11-29T17:14:42.559Z" hostname="" tests="8" failures="0" skipped="0" time="4.786" errors="0">
+<testcase name="ORACLE-001: USD parser preserves cents, grouping and discount signs" classname="cart-oracle.spec.ts" time="0.033">
+</testcase>
+<testcase name="ORACLE-002: catalog rejects missing, extra and duplicate case IDs" classname="cart-oracle.spec.ts" time="0.025">
+</testcase>
+<testcase name="ORACLE-003: report classification distinguishes blocked, harness and business failure" classname="cart-oracle.spec.ts" time="0.02">
+</testcase>
+<testcase name="ORACLE-004: cart helper reads actual cents and rejects wrong line arithmetic" classname="cart-oracle.spec.ts" time="2.845">
+</testcase>
+<testcase name="ORACLE-005: non-USD working currency is reported as an automation failure" classname="cart-oracle.spec.ts" time="0.439">
+</testcase>
+<testcase name="ORACLE-006: missing cart total never becomes a fabricated zero" classname="cart-oracle.spec.ts" time="0.368">
+</testcase>
+<testcase name="ORACLE-007: failure log keeps partial UI evidence when totals and SQL are unavailable" classname="cart-oracle.spec.ts" time="0.556">
+</testcase>
+<testcase name="ORACLE-008: cart amount assertion rejects substring matches" classname="cart-oracle.spec.ts" time="0.5">
+</testcase>
+</testsuite>
+</testsuites>
