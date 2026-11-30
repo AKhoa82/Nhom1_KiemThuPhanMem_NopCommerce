@@ -10,9 +10,9 @@ Tài liệu này là kịch bản chạy demo trước hội đồng: thứ tự
 | --- | --- | --- | --- | --- |
 | 1 | Giới thiệu repo, phạm vi, commit SHA | Khoa | 2' | Slide có sẵn SHA |
 | 2 | Khởi động nopCommerce | Khoa | 1' (đã bật trước) | Mục 6, mức A/B |
-| 3 | Thêm sản phẩm vào Cart | Khoa | 2' | Ảnh `docs/evidence/S2-ADV-CART-AUTO/screenshots/usd-4-*.png` |
-| 4 | Cập nhật, xóa sản phẩm, coupon | Khoa | 2' | Ảnh `usd-4-5-update-over-stock.png`, `usd-4-3-valid-coupon.png` |
-| 5 | Checkout | Trang | 3' | Ảnh `image/review/REVIEW-02-confirm-order.png` |
+| 3 | Thêm sản phẩm vào Cart | Khoa | 2' | `npm run demo:walkthrough` hoặc Ảnh [demo-walkthrough](evidence/T15/demo-walkthrough/) `03-*` |
+| 4 | Cập nhật, xóa sản phẩm, coupon | Khoa | 2' | Ảnh [demo-walkthrough](evidence/T15/demo-walkthrough/) `04-*` |
+| 5 | Checkout | Trang | 3' | Ảnh [demo-walkthrough](evidence/T15/demo-walkthrough/) `05-*` |
 | 6 | Sinh pairwise data | Linh | 2' | Mở `qa/pairwise/test-data/generated-cases.csv`, `summary.md` |
 | 7 | Chạy automation | Trang | 3' (một ca live) | Mở report đã lưu của lượt tổng duyệt |
 | 8 | Mở report | Trang | 1' | Report đã lưu của lượt tổng duyệt hoặc CI artifact |
@@ -21,7 +21,7 @@ Tài liệu này là kịch bản chạy demo trước hội đồng: thứ tự
 | 11 | Giải thích defect và RCA | Linh | 2' | Ảnh DEF-01/DEF-02 đã commit |
 | 12 | Trả lời câu hỏi phản biện | Cả nhóm | còn lại | Mục 5 |
 
-Phân vai theo bảng phân công trong báo cáo: Khoa demo Shopping Cart, Trang demo Checkout/Payment, Linh phụ trách phần kỹ thuật (model, coverage, defect) và điều phối tổng duyệt. **Nhóm cần xác nhận lại phân vai trên Jira trước buổi báo cáo.** Mỗi người phải tự chạy được bước 6–8 trên máy mình (mục 4), để vẫn demo được khi người phụ trách vắng mặt.
+Phân vai theo bảng phân công trong báo cáo: Khoa demo Shopping Cart, Trang demo Checkout/Payment, Linh phụ trách phần kỹ thuật (model, coverage, defect) và điều phối tổng duyệt. **Nhóm cần xác nhận lại phân vai trên Jira trước buổi báo cáo.** Theo quyết định của nhóm ngày 30/11/2026, **không bắt buộc** chạy lại trên máy riêng của từng thành viên: buổi demo dùng một máy demo, có CI làm đối chứng độc lập. Mỗi người vẫn phải biết các lệnh ở bước 6–8 và mục 4 để thay người khác thao tác trên máy demo.
 
 ## 2. Checklist 30 phút trước demo
 
@@ -83,9 +83,11 @@ Liên hệ factor: `ProductType = SimplePhysical / ConfigurablePhysical`, `CartC
 ### Bước 5 — Checkout (Trang)
 
 1. Tick đồng ý điều khoản → Checkout → **Checkout as Guest**.
-2. Billing address: thử bỏ trống một trường bắt buộc → Continue → validation chặn (ADDR-02, `Address = MissingRequired`). Điền đủ (dữ liệu giả, email `@example.test`) → Continue.
+2. Billing address: thử bỏ trống một trường bắt buộc → Next → validation chặn ngay ở trình duyệt, không gửi request (ADDR-02, `Address = MissingRequired`). Tải lại trang (F5), điền đủ (dữ liệu giả, email `@example.test`) → Next. Khi tổng duyệt, nếu điền tiếp trên form vừa báo lỗi mà không tải lại thì Next không gửi được; tải lại là đủ.
 3. Shipping method **Ground** (`LocalOption1`) → Payment **Check / Money Order** (`LocalSuccess`) → Confirm.
 4. Trang hoàn tất hiện số đơn. Giải thích: Check/Money Order tạo đơn với Payment status **Pending**, không thu tiền; đây là expected result, không phải lỗi.
+
+Dự phòng cho bước 3–5: từ `qa/automation`, sau `demo-env.ps1`, chạy `npm run demo:walkthrough`. Script đi đúng các thao tác trên với khách guest (USD), tự reset fixture như PW-007, chụp 11 ảnh vào `reports/demo-walkthrough/screenshots/` và mất khoảng 2,5 phút. Ảnh của lượt tổng duyệt nằm ở [evidence/T15/demo-walkthrough](evidence/T15/demo-walkthrough/).
 
 > Đơn demo tiêu thụ tồn kho Red/S. Các ca automation tự reset fixture trước khi chạy nên không cần dọn tay. Không demo checkout bằng tài khoản QA đăng ký ngay trước khi chạy ca Registered: `MinimumOrderPlacementInterval = 1 phút`.
 
@@ -112,7 +114,7 @@ $env:QA_REPORT_DIR = 'reports/demo-live'; $env:QA_ARTIFACT_DIR = 'artifacts/demo
 npm run test:case -- 'PW-007\b'
 ```
 
-Một ca mất khoảng 2–3 phút (gồm reset fixture và đối chiếu SQL). Trong lúc chờ, giải thích: Chromium, một worker, retry 0; trước ca có reset fixture; sau ca kiểm tra cả UI lẫn SQL (Order, OrderItem, tồn kho, giỏ). **Không** chạy cả suite trên sân khấu (lượt T15 đủ 14 ca mất 18,4 phút).
+Một ca mất khoảng 2–3 phút (gồm reset fixture và đối chiếu SQL). Trong lúc chờ, giải thích: Chromium, một worker, retry 0; trước ca có reset fixture; sau ca kiểm tra cả UI lẫn SQL (Order, OrderItem, tồn kho, giỏ). **Không** chạy cả suite trên sân khấu (lượt T15 đủ 14 ca mất 18,4 phút). Không thêm `--reporter=...` vào lệnh: tham số này thay toàn bộ reporter trong config, khiến lượt chạy không ghi JUnit, HTML và run manifest.
 
 ### Bước 8 — Mở report (Trang)
 
@@ -145,12 +147,13 @@ Lượt T12 và lượt tổng duyệt T15 ngày 30/11 **không có Fail sản p
 | DEF-01 / SCRUM-96 | Mất món guest khi gộp giỏ vượt kho | `MigrateShoppingCartAsync` bỏ qua warning của `AddToCartAsync` rồi vẫn xóa giỏ guest | Đã sửa (PR #16), retest Pass |
 | DEF-02 / SCRUM-100 | Confirm ở hai tab: một tab hiện lỗi SQL `AK_Order_OrderGuid` | `PlaceOrderWithLock=False`, hai request dùng chung OrderGuid; `exc.Message` được đưa thẳng ra UI | Đã sửa phần lộ lỗi; 10/10 lượt T12 không tái hiện, không tạo đơn trùng |
 | DEF-03 | Storefront hiện `100 ₫`, Admin hiện `$100.00` | VND được publish với tỷ giá 1, display order 0 nên thành working currency mặc định | Finding cấu hình, chờ quyết định sửa hoặc Accepted risk |
+| DEF-04 | Cảnh báo gộp giỏ tiếng Việt hiện khóa thô `shoppingcart.quantityexceedsstock`, không có con số 5 | Gói vi-VN thiếu resource; tái hiện có đối chứng 27/11 ([DEF-04-repro](evidence/SCRUM-64/DEF-04-repro-20261127.md)) | Low, còn mở; store local đã seed resource bằng `seed-vi-stock-resource.sql` |
 
 Ý cần nói rõ: "không có defect trong 14 ca PW" là kết quả của **model đó**, không có nghĩa là sản phẩm không có lỗi.
 
-## 4. Mỗi thành viên tự chạy test (bắt buộc trước buổi báo cáo)
+## 4. Thành viên tự kiểm tra test (không bắt buộc)
 
-Mỗi người chạy trên **máy của mình**, store local của mình hoặc môi trường dùng một lần theo README §3. Cách ít sai sót nhất là dùng script kiểm tra thành viên; `<ten>` chỉ gồm chữ thường, số và dấu gạch ngang:
+Dùng khi một thành viên muốn tự xác nhận trên máy demo hoặc máy riêng, store local hoặc môi trường dùng một lần theo README §3. Cách ít sai sót nhất là dùng script kiểm tra thành viên; `<ten>` chỉ gồm chữ thường, số và dấu gạch ngang:
 
 ```powershell
 cd qa/automation
@@ -174,7 +177,7 @@ Mỗi người cũng phải trả lời được, không cần đọc tài liệ
 | 100% pair coverage có nghĩa là hết lỗi? | Không. Đó là độ phủ input; DEF-01, DEF-02 nằm ngoài model và được tìm bằng risk-based test. | Linh |
 | Làm sao biết test không Pass giả? | Oracle kiểm tra cả UI và SQL (Order, OrderItem, Stock, Cart); `test:offline` kiểm tra chính oracle; CI từ chối suite có ca thiếu, Skip hoặc Fail. | Trang |
 | Vì sao `PAY-FAIL-01` không tính Pass? | Lượt T12 plugin QaDecline tắt, test Skip có lý do `FIXTURE_BLOCKED`. Skip là Blocked, không phải Pass. | Trang |
-| Kết quả có phụ thuộc máy một người? | Không. CI GitHub Actions dựng môi trường mới cho mỗi PR và chạy 14 PW + 11 ADV Pass; các thành viên chạy lại trên máy riêng (mục 4). | Khoa |
+| Kết quả có phụ thuộc máy một người? | Không. CI GitHub Actions dựng môi trường mới cho mỗi PR và chạy 14 PW + 11 ADV Pass; mọi lệnh và biến môi trường đều được script hóa (`demo-env.ps1`), không gắn với một máy. | Khoa |
 | Race 10/10 không tái hiện có chứng minh hết lỗi? | Không. Đó là tần suất trong 10 lượt trên cấu hình này; bản sửa nhắm vào việc lộ lỗi, ràng buộc unique vẫn bảo đảm một đơn. | Linh |
 | Tại sao dùng Check/Money Order? | Thanh toán local, không gọi gateway thật; expected là Payment Pending. | Trang |
 | Mức độ nghiêm trọng của DEF-01? | Cao: mất hàng trong giỏ của khách mà không báo, ảnh hưởng doanh thu và trải nghiệm. | Khoa |
@@ -186,13 +189,13 @@ Mỗi người cũng phải trả lời được, không cần đọc tài liệ
 | Mức | Khi nào | Làm gì |
 | --- | --- | --- |
 | A — Khởi động lại | Storefront không lên, `cart_http` khác 200 | `docker restart nopcommerce`; chờ 1–2 phút; chạy lại `demo-env.ps1`. Không dùng `docker compose down`. |
-| B — Đổi máy | Máy demo hỏng Docker/SQL hoặc `sql_login=False` | Chuyển sang máy thành viên khác đã có store và đã ghi Pass ở mục 4. Repo, lệnh và script giống nhau nên không phụ thuộc máy Linh. |
+| B — Đổi máy | Máy demo hỏng Docker/SQL hoặc `sql_login=False` | Nếu có máy khác đã cài store, chuyển sang đó và chạy `demo-env.ps1`. Repo, lệnh và script giống nhau nên không phụ thuộc máy Linh. Không có máy khác thì đi tiếp mức C. |
 | C — Report đã lưu | Không có môi trường live | Mở report HTML `reports/t15-final-pw/html` hoặc bản sao trên USB/Drive; nếu mất report local, mở [ảnh và summary T15](evidence/T15/T15-REHEARSAL.md), bảng [T12-RESULTS](evidence/SCRUM-60/T12-RESULTS.md) và các JSON đã lọc trong Git. |
 | D — CI | Cần chứng minh chạy độc lập | [CI run 46054553897](https://github.com/AKhoa82/Nhom1_KiemThuPhanMem_NopCommerce/actions/runs/46054553897) (PR #29, build/pairwise/e2e Pass). Artifact CI hết hạn sau 7 ngày: tải về trước buổi báo cáo hoặc chạy lại workflow. |
 | Bước pairwise lỗi | Không có `pwsh` hoặc PICT | Dùng `powershell.exe -ExecutionPolicy Bypass -File ...`; nếu vẫn lỗi, mở `generated-cases.csv` và `summary.md` đã commit. |
 | Mất mạng | GitHub không mở được | Repo và evidence đều có sẵn local; dùng ảnh chụp tab Actions trên slide. |
 
-Nên quay lại màn hình một lượt chạy trọn bước 3–8 khi tổng duyệt để dùng làm dự phòng cuối cùng.
+Lượt tổng duyệt ngày 30/11/2026 đã lưu ảnh từng bước 3–5 ([demo-walkthrough](evidence/T15/demo-walkthrough/)) và report 14 ca PW. Nếu kịp, quay thêm video màn hình bước 3–8 làm dự phòng cuối cùng. Khi RAM máy dưới 1 GB trống, Docker có thể dừng container (đã gặp khi tổng duyệt): đóng Word, trình duyệt thừa và VS Code trước demo.
 
 ## 7. Sau demo
 

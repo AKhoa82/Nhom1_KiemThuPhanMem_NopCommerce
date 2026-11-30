@@ -1,0 +1,35 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="0" time="144.26700699999998">
+<testsuite name="demo-walkthrough.spec.ts" timestamp="2026-11-30T15:19:34.900Z" hostname="" tests="1" failures="0" skipped="0" time="137.351" errors="0">
+<testcase name="DEMO-01 runbook steps 3-5: add, update, remove, coupon and guest checkout" classname="demo-walkthrough.spec.ts" time="137.351">
+<properties>
+<property name="order" value="ORDER NUMBER: 2117">
+</property>
+</properties>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\03-0-home-usd-5b84a916d761c47c93d126d2449515c105fae673.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\03-1-shirt-red-s-cf4a8aaee2d7029f7a65cfd73b125c7d83ff6f9a.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\03-2-cart-two-lines-400-b1bc83869b88cbf6c8ef5646808eca5c6dbe1854.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\04-1-update-6-rejected-51a51fae8bee07afd6771c667d12e86e20a770fb.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\04-2-update-5-accepted-bc7c8b8c0be6cdfbf511e86df22db8ca8720725d.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\04-3-invalid-coupon-467933644d8fe418d56ea0ba489041addab48f33.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\04-4-valid-coupon-a42c01f44616afb792e3820d124210146db2e633.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\04-5-removed-simple-total-180-00e076d56237f6c51351972e0a1e93ce333795d7.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\05-1-missing-address-blocked-24a32d1e2fb0fb42e573165e38b29f539899891f.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\05-2-order-completed-3cc4a18a6cf9c8dee3ec7cdefa7e2abad5777220.png]]
+
+[[ATTACHMENT|..\..\artifacts\t15-demo-walkthrough\demo-walkthrough-DEMO-01-r-fff84-e-coupon-and-guest-checkout\attachments\05-3-cart-empty-after-order-e4f20a54fde93deef30c676ec92a0e85ad05373b.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

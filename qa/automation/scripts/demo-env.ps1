@@ -9,7 +9,8 @@
 #   2. value from qa/automation/.env (git-ignored)
 #   3. default below; QA_SQL_PASSWORD is read from the SQL container's SA_PASSWORD
 
-$ErrorActionPreference = 'Stop'
+$demoEnvPreviousEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
 $automationDir = Split-Path -Parent $PSScriptRoot
 $envFile = Join-Path $automationDir '.env'
 
@@ -69,3 +70,4 @@ Write-Host "DEMO_ENV|base=$($env:NOP_BASE_URL)|cart_http=$http|sql_login=$sqlOk|
 if ($http -ne '200') { Write-Warning 'Storefront /cart did not return 200. Start containers (docker start nopcommerce_mssql_server; docker start nopcommerce) and wait 1-2 minutes.' }
 if (-not $sqlOk) { Write-Warning 'SQL login failed. Set $env:QA_SQL_PASSWORD to the password that works for this database, or use the fallback plan in docs/demo-runbook.md.' }
 if ($missing.Count -gt 0) { Write-Warning "Set the missing variables before running tests: $($missing -join ', ')" }
+$ErrorActionPreference = $demoEnvPreviousEap
